@@ -1,0 +1,17 @@
+services:
+  clawdesk:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_PATH: /data/clawdesk.sqlite
+    volumes:
+      - clawdesk_data:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  clawdesk_data:

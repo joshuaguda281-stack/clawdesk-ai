@@ -1,0 +1,24 @@
+# CLAWDESK AI 2.0 — COMMERCIAL INTELLIGENCE UPGRADE
+
+Upgrade the existing implementation in this directory; do not rebuild from scratch or overwrite working features. Inspect actual code, schema, auth, tenant isolation, integrations, tests, and deployment first. Create CLAWDESK_AUDIT.md and an ordered backlog, fix the highest-priority issues, preserve features, and update BUILD_STATUS.md after each phase.
+
+## Product scope
+Build a scalable, secure AI automation SaaS for Kenyan/East African businesses, with configurable industry templates and custom industries. Improve onboarding (registration, business details/country/county/town/industry, services/prices, employees, hours, channels, assistant setup), with an optional conversational setup assistant. Improve salon, garage, real-estate, restaurant, retail, healthcare administration, education, and general SME workflows, using tenant-specific records, instructions, tools, dashboards, reports, and customer patterns.
+
+## Agent and automation
+Implement a reliable agent layer with business instructions, tenant-scoped/customer memory, context retrieval, tool selection/execution, structured responses, workflow coordination, safe escalation, error recovery, tracing, usage limits, and performance metrics. Prefer a single shared agent unless specialized roles bring measurable benefit. Build real event-driven and scheduled workflows with conditions/templates, execution history, retries, dead-letter/failure handling, idempotency, approvals, cancellation, notifications, and analytics. All actions must use authorized backend records; prohibit cross-tenant access, arbitrary shell/filesystem access, self-modification of security policy, unauthorized financial actions, and unapproved destructive changes.
+
+## Payments and communication
+Implement a safe M-Pesa Daraja sandbox architecture: STK initiation interface, verified callback strategy, references, duplicate protection, reconciliation, failure handling, refund approval; invoices, quotations, receipts, customer payment history, balances, configurable taxes. Never trust unverified callbacks or agent claims to mark paid. Design official WhatsApp Business Platform, Telegram, website chat, and email adapters with verification, queues, delivery tracking/retries, consent/templates, tenant-specific connections, assignment and handover. No fake live integrations; missing credentials must be documented.
+
+## SaaS, admin, analytics
+Implement configurable Starter/Growth/Pro/Enterprise subscriptions, trials, plan limits/usage, lifecycle, billing history/provider abstraction; pricing/quotas configurable by platform admin. Protected super-admin tools for businesses, activity, suspension, plans, quotas, health, industry templates, integrations, agent logs/usage, errors, support access, settings, and audit. Enforce least privilege. Business analytics must use real records and distinguish verified revenue from quotes, expected revenue, and unpaid invoices. Platform analytics include tenants, plans, usage, workflows, errors, channels.
+
+## Security, UX, operations
+Review tenant isolation, authz/authn, secrets, webhooks, prompt injection, untrusted documents, agent boundaries, rate limits, uploads, sensitive data, payments, audit, backup/recovery. Add automated cross-tenant tests and incident response documentation. Improve accessible responsive nontechnical UX: onboarding, navigation, search/filtering, notifications, profiles, inbox, calendars, automations, subscriptions/settings, empty/loading/error states. Deployment: Docker Compose, production env config, PostgreSQL, Redis if appropriate, health checks, migrations, logging/monitoring, backup/restore, reverse proxy/HTTPS, dev/staging/prod separation, no secrets in logs/frontend.
+
+## Acceptance demonstrations
+1 salon configures services and accepts booking; 2 garage processes vehicle enquiry into inspection and job card; 3 real-estate listing/viewing; 4 retail real inventory query; 5 two tenants remain isolated; 6 admin manages plans/businesses; 7 scheduled reminder; 8 safe escalation; 9 unverified M-Pesa callback cannot mark invoice paid; 10 build/start/tests pass.
+
+## Execution and honesty
+Work in manageable phases. Audit actual code before edits. Prioritize security, data integrity, real operations, customer experience. After each phase run tests, fix genuine failures, update BUILD_STATUS.md with completed/incomplete work and evidence. Do not fake integrations, add placeholder buttons, weaken security, or destroy completed work. Continue until highest-priority commercial-readiness work is implemented and tested or a genuine blocker requires owner input. Finish with an honest implemented/tested/deployed/outstanding report. Never claim production readiness without evidence.

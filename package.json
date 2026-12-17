@@ -1,0 +1,17 @@
+{
+  "name": "clawdesk-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tenant-scoped sandbox business assistant and booking dashboard",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --watch --env-file-if-exists=.env server.mjs",
+    "test": "node --test",
+    "build": "node --check server.mjs && node --check public/app.js && node --check test/app.test.mjs",
+    "check": "npm run build && npm test"
+  }
+}
