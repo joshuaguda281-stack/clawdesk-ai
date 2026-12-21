@@ -57,6 +57,7 @@ Not entered.
 The session transcript is in `demo/transcript.md`. It contains the commands, tool arguments, results, and database evidence. The model was a scripted stub, as described in the Demo section. No live model session has been performed.
 
 ## Disclosure
+- **License:** Apache-2.0 (see `LICENSE` and `NOTICE`).
 - **Model provider:** the OpenClaw development assistant was configured with `openai/gpt-6-luna`. It was used for development only. The ClawDesk application does not call any language model.
 - **Third-party code:** none. The application has no third-party npm dependencies. It uses Node.js built-ins only.
 - **Pre-existing work:** the ClawDesk codebase existed before this challenge entry and was extended for it. The OpenClaw MCP bridge (`openclaw-mcp.mjs`) and its tests were added for this entry. The demo scripts in `demo/` were written for this entry; the stub is not a language model.

@@ -37,7 +37,7 @@ docker compose up --build
 This writes image layers and a named SQLite volume in Docker engine storage outside the source folder. It was not done for this submission package. Review that side effect before running.
 
 ## Public source / ClawHub
-Source repository: https://github.com/joshuaguda281-stack/clawdesk-ai (origin remote). Confirm repository visibility and add a LICENSE before linking it in the submission. No ClawHub skill/plugin is published for this app.
+Source repository: https://github.com/joshuaguda281-stack/clawdesk-ai (origin remote). The repository is licensed under Apache-2.0 (see LICENSE). No ClawHub skill/plugin is published for this app.
 
 ## OpenClaw MCP bridge (implemented; Gateway setup pending)
 
