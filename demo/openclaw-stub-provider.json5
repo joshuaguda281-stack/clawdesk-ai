@@ -1,0 +1,16 @@
+{
+  models: {
+    mode: "merge",
+    providers: {
+      "scripted-stub": {
+        name: "Scripted stub (no live LLM)",
+        baseUrl: "http://127.0.0.1:8787/v1",
+        api: "openai-completions",
+        apiKey: "local-stub-no-secret",
+        models: [
+          { id: "scripted-stub", name: "Scripted stub (no live LLM)", api: "openai-completions", baseUrl: "http://127.0.0.1:8787/v1", reasoning: false, input: ["text"], cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, contextWindow: 128000, maxTokens: 4096 }
+        ]
+      }
+    }
+  }
+}
