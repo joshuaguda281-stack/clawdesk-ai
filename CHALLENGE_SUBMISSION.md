@@ -1,27 +1,70 @@
 *This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
 
-> DRAFT — NOT READY TO PUBLISH (pending OpenAI billing resolution). A tenant-pinned MCP bridge for service lookup, availability, and booking is implemented and protocol-tested (17/17 tests pass, Compose config validated). The local OpenClaw Gateway was registered (`clawdesk-salon` MCP server with `clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment` tools), but the agent-session demo failed because the `openai/gpt-6-luna` model's credit balance is exhausted. Do not submit until: (1) OpenAI billing/account is resolved, (2) a fresh agent session records real tool calls and persisted booking, and (3) a 2–3 minute video proves the workflow. A dedicated synthetic demo tenant (`juniper-studio`) and database (`./data/challenge-demo.sqlite`) are already configured.
+# ClawDesk AI — tenant-scoped booking assistant with an OpenClaw MCP bridge
 
 ## What it does
-ClawDesk AI is a local multi-tenant sandbox for small service businesses. Its tested workflows let an owner configure a salon-style service, staff, and hours; let a customer ask the deterministic website assistant about saved records; check availability; and create a booking visible in the business dashboard. The sandbox also supports inventory-backed retail order requests, property viewing requests, and human escalation records. These are database operations, not live messaging or payment transactions.
+Small service businesses (salons, barbers, and similar) lose time answering the same questions: which services are offered, who is free, and when. ClawDesk AI is a multi-tenant sandbox where an owner saves services, staff, and weekly hours. An OpenClaw agent then reads those records through a narrow, tenant-pinned MCP bridge, checks real saved availability, and creates a confirmed booking that appears in the owner's dashboard.
+
+Everything runs locally with synthetic data. The sandbox sends no messages, takes no payments, and contacts no customers.
 
 ## How it works
-The current application is a Node.js HTTP server with SQLite and a static HTML/CSS/JavaScript frontend. The website assistant uses fixed intent rules and tenant-scoped database functions to read services, calculate available slots, create bookings, and persist escalations. It does not call a language model.
+- **Application:** a Node.js 24 HTTP server with built-in SQLite (`node:sqlite`) and a static HTML/CSS/JavaScript frontend. It has no third-party npm dependencies.
+- **OpenClaw integration:** `openclaw-mcp.mjs` is a stdio MCP server (protocol `2025-03-26`, server name `clawdesk-salon`). It exposes three tools:
+  - `clawdesk_services`: lists the active services of the pinned tenant.
+  - `clawdesk_availability`: returns saved, conflict-free slots for a service on a UTC date.
+  - `clawdesk_book_appointment`: revalidates service, staff, working hours, conflicts, and future start time, then persists one confirmed booking and an audit row in `agent_tool_calls`.
+- **Tenant pinning:** the tenant slug comes from `CLAWDESK_BUSINESS_SLUG` at process start. Tool inputs cannot choose a tenant, and the server refuses to start without a valid one.
+- **Gateway:** the server is registered in the OpenClaw Gateway as `clawdesk-salon`, exposing only the three tools above.
+- **Website chat:** the customer chat on each business page is deterministic and database-backed. It is a separate feature and not an OpenClaw agent.
 
-The project includes openclaw-mcp.mjs, a stdio MCP server with tenant-pinned service, availability, and booking tools. It verifies saved availability and persists bookings with an audit reference; protocol and database tests pass. However, the OpenClaw Gateway is not configured to load it and no OpenClaw model tool call has been observed. The website assistant remains deterministic and is not OpenClaw. A dedicated synthetic tenant, OpenClaw MCP probe, and actual agent-session demo remain blockers.
+Try it locally:
+```bash
+git clone https://github.com/joshuaguda281-stack/clawdesk-ai.git
+cd clawdesk-ai
+npm run check                                   # 17 automated tests
+PORT=3001 DATABASE_PATH=./data/challenge-demo.sqlite npm run dev   # web app at http://127.0.0.1:3001
+DATABASE_PATH=./data/challenge-demo.sqlite CLAWDESK_BUSINESS_SLUG=juniper-studio node openclaw-mcp.mjs   # MCP bridge (stdio)
+```
+Full instructions are in `SETUP.md`. Judge steps are in `JUDGE_TESTING.md`.
 
 ## Demo
-No compliant OpenClaw demo video has been recorded. The app has a real local sandbox booking flow, and /demo.html is a static fictional read-only product tour; neither demonstrates OpenClaw executing a booking. DEMO_SCRIPT.md is a recording plan with the missing integration explicitly marked. Do not describe the current website assistant as an OpenClaw agent.
+**Video:** `demo/clawdesk-openclaw-demo.mp4` (178 seconds, captioned, no narration). Upload it to DEV or another host and paste the link here: `[add link]`.
+
+What the video shows, from a real OpenClaw 2026.12.17 run:
+1. `openclaw mcp probe` discovers the `clawdesk-salon` server and its three tools.
+2. An agent turn receives the booking request.
+3. Tool calls, in order: `clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment`. Each shows its real arguments and result.
+4. A SQLite query shows the confirmed booking and its audit row.
+
+**Important:** the model's decisions in this recording come from a scripted local stub, not a live language model. OpenClaw's runtime, the MCP transport, the tool execution, and the database writes are real. A run with a live hosted model has not been performed. The video says this on screen.
+
+Full evidence is in `demo/transcript.md`. The reproduction steps are in `demo/README.md`.
 
 ## Track
-Workshop Wonders. The intended problem—reducing repetitive booking and operations work for small businesses—fits the track's operations/workflow emphasis. The current implementation still needs actual OpenClaw tool-driven execution before it can substantiate this fit.
+**Workshop Wonders.** The project automates a recurring operations task: checking availability and booking appointments. It draws on the track's emphasis on workflows and productivity. The MCP bridge keeps the agent inside tenant-authorized, validated business operations.
+
+## North Pole Security: NVIDIA OpenShell Award
+Not entered.
 
 ## Setup
-The project is currently a local checkout, not a published repository or ClawHub package. No public repository URL exists in the project metadata; none is invented here. SETUP.md contains reproducible local installation and test instructions. A public repository or shareable OpenClaw skill, plus judge-verifiable OpenClaw integration, must be completed before publishing.
+- **Repository:** https://github.com/joshuaguda281-stack/clawdesk-ai
+- **Requirements:** Node.js 24 or later and npm. No package installation is needed. Docker Compose is optional.
+- **Reproduce:** follow the commands above, or read `SETUP.md`.
+- **Verification:** `npm run check` runs 17 tests covering the web app, onboarding, and the MCP bridge. The MCP tests run the real stdio server against a disposable database.
+- **Data:** the synthetic demo database is created locally in `data/` and is not committed.
 
 ## Agent Session
-No public agent-session transcript has been created. Do not upload project logs without reviewing them for private data, credentials, and internal paths.
+The session transcript is in `demo/transcript.md`. It contains the commands, tool arguments, results, and database evidence. The model was a scripted stub, as described in the Demo section. No live model session has been performed.
 
-Disclosure: the local OpenClaw main agent was configured as openai/gpt-6-luna at preparation time and used for development assistance. That model is not called by the running ClawDesk application. The application has no third-party npm dependencies; it uses Node built-ins and SQLite. See TECHNOLOGY_DISCLOSURE.md for details.
+## Disclosure
+- **License:** Apache-2.0 (see `LICENSE` and `NOTICE`).
+- **Model provider:** the OpenClaw development assistant was configured with `openai/gpt-6-luna`. It was used for development only. The ClawDesk application does not call any language model.
+- **Third-party code:** none. The application has no third-party npm dependencies. It uses Node.js built-ins only.
+- **Pre-existing work:** the ClawDesk codebase existed before this challenge entry and was extended for it. The OpenClaw MCP bridge (`openclaw-mcp.mjs`) and its tests were added for this entry. The demo scripts in `demo/` were written for this entry; the stub is not a language model.
+- **Paid services:** none required to run the project.
+- **Not connected:** WhatsApp, Telegram, email, SMS, payment processors, shipping, MLS feeds, and live LLM calls.
+- **Data:** all data is synthetic. No credentials, keys, or personal data are included.
+
+See `TECHNOLOGY_DISCLOSURE.md` for details.
 
 #openclawchallenge

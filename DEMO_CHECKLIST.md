@@ -1,10 +1,11 @@
 # Demo recording checklist
 
 ## Before recording — blockers
-- [x] Create a dedicated synthetic database/tenant: `data/challenge-demo.sqlite` with tenant `juniper-studio`, service `Signature cut`, stylist `Mina` (completed via Node script).
-- [ ] Register MCP server in OpenClaw Gateway: `openclaw mcp add clawdesk-salon --command node --arg /home/icy/clawdesk-ai/openclaw-mcp.mjs --cwd /home/icy/clawdesk-ai --env DATABASE_PATH=/home/icy/clawdesk-ai/data/challenge-demo.sqlite --env CLAWDESK_BUSINESS_SLUG=juniper-studio` (already done; server registered as `clawdesk-salon`).
-- [ ] Probe MCP bridge and verify OpenClaw exposes only the three narrow tenant-pinned service/availability/booking tools (`clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment`).
-- [ ] Run actual OpenClaw agent session to record booking: `openclaw agent --agent main --message "Use the clawdesk_salon MCP tools to book a Signature cut for Jamie on 2030-06-03 at 09:00 UTC..."` (blocked: OpenAI `gpt-6-luna` credit balance exhausted — billing error ⚠️. Resolution requires topping up account or switching to a funded model, then re-running the agent session.)
+- [x] Create a dedicated synthetic database/tenant: `data/challenge-demo.sqlite` with tenant `juniper-studio`, service `Signature cut`, stylist `Mina`, Mon–Sat 09:00–17:00 (recreated 2026-12-21; gitignored).
+- [x] Register MCP server in OpenClaw Gateway (re-verify on the recording machine): `openclaw mcp add clawdesk-salon --command node --arg <project-root>/openclaw-mcp.mjs --cwd <project-root> --env DATABASE_PATH=<project-root>/data/challenge-demo.sqlite --env CLAWDESK_BUSINESS_SLUG=juniper-studio` (already done; server registered as `clawdesk-salon`).
+- [x] Probe MCP bridge (local JSON-RPC probe, 2026-12-21): initialize, tools/list (exactly the three tools), services, availability (30 slots), and a booking all succeeded against `juniper-studio`; probe booking was deleted afterwards.
+- [ ] Confirm OpenClaw itself exposes only the three tools (requires the `openclaw` CLI on the recording machine; not installed in this workspace).
+- [ ] Run actual OpenClaw agent session to record booking: `openclaw agent --agent main --message "Use the clawdesk_salon MCP tools to book a Signature cut for Jamie on 2030-06-03 at 09:00 UTC..."` 
 - [ ] Record and review a 2–3 minute video showing: agent receiving request → three tool calls → dashboard persisting booking → closing slate distinguishing sandbox from live integrations.
 - [ ] Decide and review public repository/ClawHub publication and license; no repository URL currently exists.
 - [ ] Read DEV official rules/eligibility and confirm owner/team details. Official page states the Round 2 submission period ends December 23, 2026, 11:59 PM PST.
@@ -29,4 +30,4 @@
 - [ ] Manually redact any transcript; make it public only with owner approval.
 
 ## Current status
-The MCP bridge protocol and persisted booking path pass automated tests, but this Gateway has not loaded it and no OpenClaw model tool call is proven. The homepage, wizard, demo page, and local booking app alone are not sufficient to claim a valid OpenClaw Challenge entry.
+The MCP bridge passes 17/17 automated tests and a local JSON-RPC probe. Still to record from a live OpenClaw session: the agent-run tool calls, the persisted booking, and the 2–3 minute video.

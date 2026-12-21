@@ -1,7 +1,7 @@
 # ClawDesk AI implementation plan
 
 ## Goal
-Deliver a secure, runnable, testable first vertical slice in /home/icy/clawdesk-ai for small service businesses to onboard, publish services and staff availability, book appointments, and handle conversations with deterministic database-backed tools and human escalation.
+Deliver a secure, runnable, testable first vertical slice in <project-root> for small service businesses to onboard, publish services and staff availability, book appointments, and handle conversations with deterministic database-backed tools and human escalation.
 
 ## Included
 - Tenant/business signup and login; password hashing; opaque server-side sessions; logout; tenant data isolation on every private query.
