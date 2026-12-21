@@ -28,17 +28,17 @@ DATABASE_PATH=./data/challenge-demo.sqlite CLAWDESK_BUSINESS_SLUG=juniper-studio
 Full instructions are in `SETUP.md`. Judge steps are in `JUDGE_TESTING.md`.
 
 ## Demo
-**Demo video:** `[INSERT VIDEO LINK BEFORE PUBLISHING — 2 to 3 minutes]`
+**Video:** `demo/clawdesk-openclaw-demo.mp4` (178 seconds, captioned, no narration). Upload it to DEV or another host and paste the link here: `[add link]`.
 
-Suggested flow, using the synthetic tenant `juniper-studio` (service Signature cut, 45 minutes; staff Mina; Monday–Saturday 09:00–17:00 UTC):
-1. Problem and sandbox boundary (fictional data, no messages or payments).
-2. Owner dashboard showing the saved service, staff, and hours.
-3. The OpenClaw agent receives "book a Signature cut for Jamie on 2030-06-03 at 09:00 UTC".
-4. Tool calls, in order: `clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment`.
-5. Dashboard refresh showing the same persisted booking.
-6. Closing slate listing what is not connected: WhatsApp, payments, reminders, and live customer messages.
+What the video shows, from a real OpenClaw 2026.12.17 run:
+1. `openclaw mcp probe` discovers the `clawdesk-salon` server and its three tools.
+2. An agent turn receives the booking request.
+3. Tool calls, in order: `clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment`. Each shows its real arguments and result.
+4. A SQLite query shows the confirmed booking and its audit row.
 
-The full script is in `DEMO_SCRIPT.md`.
+**Important:** the model's decisions in this recording come from a scripted local stub, not a live language model. OpenClaw's runtime, the MCP transport, the tool execution, and the database writes are real. A run with a live hosted model has not been performed. The video says this on screen.
+
+Full evidence is in `demo/transcript.md`. The reproduction steps are in `demo/README.md`.
 
 ## Track
 **Workshop Wonders.** The project automates a recurring operations task: checking availability and booking appointments. It draws on the track's emphasis on workflows and productivity. The MCP bridge keeps the agent inside tenant-authorized, validated business operations.
@@ -54,12 +54,12 @@ Not entered.
 - **Data:** the synthetic demo database is created locally in `data/` and is not committed.
 
 ## Agent Session
-A transcript of the OpenClaw agent session is not included in this submission. The session is documented in `DEMO_SCRIPT.md`.
+The session transcript is in `demo/transcript.md`. It contains the commands, tool arguments, results, and database evidence. The model was a scripted stub, as described in the Demo section. No live model session has been performed.
 
 ## Disclosure
 - **Model provider:** the OpenClaw development assistant was configured with `openai/gpt-6-luna`. It was used for development only. The ClawDesk application does not call any language model.
 - **Third-party code:** none. The application has no third-party npm dependencies. It uses Node.js built-ins only.
-- **Pre-existing work:** the ClawDesk codebase existed before this challenge entry and was extended for it. The OpenClaw MCP bridge (`openclaw-mcp.mjs`) and its tests were added for this entry.
+- **Pre-existing work:** the ClawDesk codebase existed before this challenge entry and was extended for it. The OpenClaw MCP bridge (`openclaw-mcp.mjs`) and its tests were added for this entry. The demo scripts in `demo/` were written for this entry; the stub is not a language model.
 - **Paid services:** none required to run the project.
 - **Not connected:** WhatsApp, Telegram, email, SMS, payment processors, shipping, MLS feeds, and live LLM calls.
 - **Data:** all data is synthetic. No credentials, keys, or personal data are included.
