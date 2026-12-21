@@ -1,7 +1,7 @@
 # Setup and reproducible verification
 
 ## Requirements
-- Node.js 24 or later (the app uses built-in node:sqlite; the Dockerfile uses node:24). The test suite was also run on Node v22.22.3.
+- Node.js 24 or later (the app uses built-in node:sqlite; the Dockerfile uses node:24). Verified on Node v24.22.2 (and previously on Node v22.22.3).
 - npm; no app packages need installation.
 - Optional: Docker and Compose for containerized local development.
 - OpenClaw is not required to run the app. A tenant-pinned stdio MCP bridge (`openclaw-mcp.mjs`) is included; a scripted-stub OpenClaw session is recorded in `demo/transcript.md` and `demo/clawdesk-openclaw-demo.mp4` (a live hosted LLM run has not been performed).

@@ -14,7 +14,7 @@ Everything runs locally with synthetic data. The sandbox sends no messages, take
   - `clawdesk_availability`: returns saved, conflict-free slots for a service on a UTC date.
   - `clawdesk_book_appointment`: revalidates service, staff, working hours, conflicts, and future start time, then persists one confirmed booking and an audit row in `agent_tool_calls`.
 - **Tenant pinning:** the tenant slug comes from `CLAWDESK_BUSINESS_SLUG` at process start. Tool inputs cannot choose a tenant, and the server refuses to start without a valid one.
-- **Gateway:** the server is registered in the OpenClaw Gateway as `clawdesk-salon`, exposing only the three tools above.
+- **Gateway:** the server was registered and probed as `clawdesk-salon` in an isolated OpenClaw Gateway test profile (`demo/transcript.md`), exposing only the three tools above.
 - **Website chat:** the customer chat on each business page is deterministic and database-backed. It is a separate feature and not an OpenClaw agent.
 
 Try it locally:

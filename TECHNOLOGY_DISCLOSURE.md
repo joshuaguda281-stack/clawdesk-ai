@@ -1,7 +1,7 @@
 # Technology disclosure
 
 ## Actual application stack
-- Node.js 24+ (Dockerfile: node:24-bookworm-slim); local test verification on Node v22.22.3 with built-in node:sqlite.
+- Node.js 24+ (Dockerfile: node:24-bookworm-slim); verified on Node v24.22.2 (and previously on Node v22.22.3) with built-in node:sqlite.
 - Node built-ins: HTTP, crypto, filesystem, and node:sqlite.
 - SQLite relational database; schema in schema.sql.
 - Static HTML/CSS and vanilla JavaScript; no React, TypeScript, Vite, or frontend component library.
