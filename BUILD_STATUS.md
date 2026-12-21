@@ -96,3 +96,11 @@ Updated: 2026-12-17 06:03 America/New_York
 
 ## Challenge readiness — 2026-12-21 billing update
 - OpenAI `gpt-6-luna` credit balance exhausted (billing error ⚠️). Agent-session demo could not complete; no real tool calls or persisted booking recorded. Resolution requires: (1) top up OpenAI account or switch to a funded model, (2) re-run `openclaw agent --agent main --message "Use the clawdesk_salon MCP tools to book a Signature cut for Jamie on 2030-06-03 at 09:00 UTC..."`, (3) verify the three tool calls and persisted booking in the dashboard, (4) record a 2–3 minute video, (5) update CHALLENGE_SUBMISSION.md and BUILD_STATUS.md to reflect verified status, (6) mark all items complete in DEMO_CHECKLIST.md. The MCP bridge code, 17 automated tests, and synthetic demo tenant/database are all ready; only the live OpenClaw agent session is blocked on billing.
+
+## Challenge submission finalization — 2026-12-21
+- Recreated synthetic demo database `data/challenge-demo.sqlite` (gitignored) with tenant `juniper-studio`, service `Signature cut`, staff `Mina`, Mon–Sat 09:00–17:00 UTC.
+- `npm run check` passed with 17/17 tests.
+- Ran a local JSON-RPC probe of `openclaw-mcp.mjs` against the demo tenant: initialize, tools/list (three tools), services, availability, and booking all succeeded. The probe booking and its audit row were then deleted.
+- Not done: OpenClaw model-driven session and 2–3 minute video. Blocked by exhausted OpenAI `gpt-6-luna` credit balance. Submission remains NOT READY TO PUBLISH.
+- Updated CHALLENGE_SUBMISSION.md, DEMO_CHECKLIST.md, JUDGE_TESTING.md, and TECHNOLOGY_DISCLOSURE.md to match verified state.
+

@@ -14,7 +14,7 @@ The project has a tenant-pinned MCP bridge and automated protocol/persistence te
 8. For non-interactive product browsing without account access or writes, open /demo.html; it contains fictional static content and no API calls.
 
 ## Checks
-Run npm run check; expected recorded result is 15 passing tests. Run docker compose -f compose.yaml config --quiet for syntax validation only.
+Run npm run check; expected result is 17 passing tests (app, onboarding, and MCP bridge). Run docker compose -f compose.yaml config --quiet for syntax validation only.
 
 ## No secrets or real data
 No test passwords are published. Create your own disposable account locally. Never use real customer information, payment details, outbound customer notifications, or production database files. Do not provide judges gateway credentials or environment files.
