@@ -20,8 +20,7 @@ Updated: 2026-12-17 06:03 America/New_York
 
 ## Verification
 - npm run check passed on final code tree: Node syntax checks plus 10 tests, 10 passed, 0 failed. Tests cover signup/auth and CSRF/origin, tenant isolation, staff schedule, appointment conflict/cancel, grounded assistant and escalation, retail stock/order transaction and isolation, property listing/viewing request and isolation, invalid dates, DB tenant triggers, and malformed cookies.
-- docker compose -f compose.yaml config --quiet passed; result: Compose configuration valid.
-- No Docker image build or container launch was performed. Docker engine image/layer/volume state is outside this target, and this request forbids such artifacts. Compose syntax was validated without creating engine artifacts.
+- docker compose -f compose.yaml config --quiet passed; result: Compose configuration valid. No Docker image build or container launch was performed. Docker engine image/layer/volume state is outside this target, and this request forbids such artifacts. Compose validation does not build or start a container.
 
 ## Remaining gaps / blockers
 - No credentials are needed for the sandbox workflows. Live WhatsApp/Meta Business API, production LLM, payments, email/SMS, carrier status, MLS/listing feed, and outbound notifications remain unconnected and require provider choice, credentials and operator setup.
@@ -57,12 +56,11 @@ Updated: 2026-12-17 06:03 America/New_York
 - Verification: npm run check passed, 12 tests passed, 0 failed. Compose validation is scheduled in final verification. No Docker build/start or deployment was performed.
 - Explicit limitations: browser/manual visual QA is not recorded; currency and price labels remain sandbox USD with no KES conversion. Selected WhatsApp/Telegram/email channels are stored preferences only, not connected providers. Assistant name/instructions are stored but not injected into the fixed deterministic assistant. Healthcare, education, garage and restaurant do not yet have specialty workflows. Initial UI pass omitted the requested helper and demo; follow-up closure below adds a bounded deterministic text helper and a static read-only demo.
 
-- Final verification after all UI edits: npm run check passed with 12 tests, 12 passed, 0 failed, including public-home content and onboarding validation/tenant-isolation/activation. docker compose -f compose.yaml config --quiet passed.
-- A test draft was deliberately created for tenant B to assert tenant isolation; one intermediate assertion incorrectly expected that tenant to have no draft. The test now asserts it sees its own independent draft. Final suite passes.
-- Browser/manual responsive and screen-reader QA was not performed; no deployment or provider integration was attempted. Get Started, Sign In, responsive layout and wizard controls have source-level coverage only; the full wizard interaction has not been automated in a browser.
+- Final verification after all UI edits: npm run check passed with 12 tests, 12 passed, 0 failed, including public-home content and onboarding validation/tenant-isolation/activation. docker compose -f compose.yaml config --quiet passed. No Docker build or deployment.
+- Remaining: no real browser-driven wizard/visual or screen-reader QA. Setup suggestions are fixed local rules, not an LLM. Demo content is fictional and static. No specialty workflows were added for additional categories; no live integrations, subscriptions, or provider pricing.
 
 
-## UI Improvement 03 — reviewed gap closure — 2026-12-17
+## UI improvement 03 — reviewed gap closure — 2026-12-17
 - Reworked wizard stage model: owner account is a separate prerequisite; eight visible persisted stages now cover business info, industry, location/contact, catalog, team/hours, channels, assistant setup and review/activation. Drafts carry wizardVersion 2; older in-progress draft step positions are mapped forward when resumed.
 - Expanded industry choices, server allow-list, and homepage categories to salons/barbers, garages, real estate, restaurants, hotels, retail, healthcare administration, education, logistics, agriculture, professional services, general SME, and custom business. Custom category remains stored in tenant onboarding JSON. Marketing copy states categories do not imply unavailable specialist workflows.
 - Added a deterministic local setup helper in public/setup-suggestions.js. It only reads entered text, uses fixed keyword matching for an optional category hint, and suggests a description plus conservative instructions. Owner must click Apply, review the saved draft, then separately confirm activation. It does not infer or change prices, hours, stock or provider credentials, and custom instructions are not executed by the deterministic assistant.
@@ -91,6 +89,10 @@ Updated: 2026-12-17 06:03 America/New_York
 ## OpenClaw MCP bridge update — 2026-12-17
 - Added openclaw-mcp.mjs: minimal stdio MCP server exposes tenant-pinned salon service lookup, UTC availability, and booking creation. Tenant slug resolves at startup and is never accepted from tool input. Booking rechecks actual availability; no messages or payments are sent.
 - Added tenant-scoped agent_tool_calls audit references while keeping the existing booking-source constraint unchanged for SQLite compatibility.
-- Added MCP JSON-RPC tests for handshake, tool discovery, database-backed lookup, availability, persisted booking/audit reference, tenant-selector resistance, and fail-closed missing tenant. Initial fixture weekday was wrong (June 3, 2030 is Monday); corrected. npm run check passes 17/17; Compose config validates.
-- OpenClaw Gateway is not configured to load the MCP server. No model-invoked tool call, dedicated demo tenant, or video verified. No end-to-end OpenClaw success claim.
+- Added MCP JSON-RPC tests for handshake, tool discovery, database-backed lookup, availability, persisted booking/audit reference, tenant-selector resistance, and fail-closed missing tenant. Initial fixture weekday was wrong (June 3 2030 is Monday); corrected. npm run check passes 17/17; Compose config validates.
+- OpenClaw Gateway was registered (`clawdesk-salon` MCP server with `clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment` tools). Agent-session demo attempted but failed: `⚠️ OpenAI (gpt-6-luna) returned a billing error — check your account's balance and usage limits before trying again. | credit_balance_exhausted`. No model-invoked tool call or persisted booking was recorded.
+- No end-to-end OpenClaw success claim without verified agent session and video.
 - Documentation update initially failed exact-text matching; stale claims were inspected and corrected in this follow-up.
+
+## Challenge readiness — 2026-12-21 billing update
+- OpenAI `gpt-6-luna` credit balance exhausted (billing error ⚠️). Agent-session demo could not complete; no real tool calls or persisted booking recorded. Resolution requires: (1) top up OpenAI account or switch to a funded model, (2) re-run `openclaw agent --agent main --message "Use the clawdesk_salon MCP tools to book a Signature cut for Jamie on 2030-06-03 at 09:00 UTC..."`, (3) verify the three tool calls and persisted booking in the dashboard, (4) record a 2–3 minute video, (5) update CHALLENGE_SUBMISSION.md and BUILD_STATUS.md to reflect verified status, (6) mark all items complete in DEMO_CHECKLIST.md. The MCP bridge code, 17 automated tests, and synthetic demo tenant/database are all ready; only the live OpenClaw agent session is blocked on billing.

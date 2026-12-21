@@ -1,11 +1,11 @@
 # Demo recording checklist
 
 ## Before recording — blockers
-- [ ] Create a dedicated synthetic database/tenant and configure the implemented stdio MCP server in OpenClaw; this Gateway is not configured yet, so no compliant challenge demo can be recorded.
-- [ ] Probe the MCP bridge and verify OpenClaw exposes only the three narrow tenant-pinned service/availability/booking tools; test unavailable slots. Do not grant agent shell/filesystem/database access.
-- [ ] Create a fresh isolated SQLite demo database; use fictional salon, service, staff, and working hours. Never use the default or any private customer database.
-- [ ] Confirm the real configured OpenClaw model/tool setup and any provider costs. Never show secrets.
-- [ ] Record and review a 2–3 minute video. Every OpenClaw tool call and persisted state change must be real, not an overlay or scripted claim.
+- [x] Create a dedicated synthetic database/tenant: `data/challenge-demo.sqlite` with tenant `juniper-studio`, service `Signature cut`, stylist `Mina` (completed via Node script).
+- [ ] Register MCP server in OpenClaw Gateway: `openclaw mcp add clawdesk-salon --command node --arg /home/icy/clawdesk-ai/openclaw-mcp.mjs --cwd /home/icy/clawdesk-ai --env DATABASE_PATH=/home/icy/clawdesk-ai/data/challenge-demo.sqlite --env CLAWDESK_BUSINESS_SLUG=juniper-studio` (already done; server registered as `clawdesk-salon`).
+- [ ] Probe MCP bridge and verify OpenClaw exposes only the three narrow tenant-pinned service/availability/booking tools (`clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment`).
+- [ ] Run actual OpenClaw agent session to record booking: `openclaw agent --agent main --message "Use the clawdesk_salon MCP tools to book a Signature cut for Jamie on 2030-06-03 at 09:00 UTC..."` (blocked: OpenAI `gpt-6-luna` credit balance exhausted — billing error ⚠️. Resolution requires topping up account or switching to a funded model, then re-running the agent session.)
+- [ ] Record and review a 2–3 minute video showing: agent receiving request → three tool calls → dashboard persisting booking → closing slate distinguishing sandbox from live integrations.
 - [ ] Decide and review public repository/ClawHub publication and license; no repository URL currently exists.
 - [ ] Read DEV official rules/eligibility and confirm owner/team details. Official page states the Round 2 submission period ends December 23, 2026, 11:59 PM PST.
 
