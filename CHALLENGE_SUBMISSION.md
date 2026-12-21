@@ -14,7 +14,7 @@ Everything runs locally with synthetic data. The sandbox sends no messages, take
   - `clawdesk_availability`: returns saved, conflict-free slots for a service on a UTC date.
   - `clawdesk_book_appointment`: revalidates service, staff, working hours, conflicts, and future start time, then persists one confirmed booking and an audit row in `agent_tool_calls`.
 - **Tenant pinning:** the tenant slug comes from `CLAWDESK_BUSINESS_SLUG` at process start. Tool inputs cannot choose a tenant, and the server refuses to start without a valid one.
-- **Gateway:** the server was registered and probed as `clawdesk-salon` in an isolated OpenClaw Gateway test profile (`demo/transcript.md`), exposing only the three tools above.
+- **Gateway:** `clawdesk-salon` is registered in OpenClaw (`openclaw mcp list`) and was probed in an isolated OpenClaw Gateway test profile (`demo/transcript.md`), exposing only the three tools above.
 - **Website chat:** the customer chat on each business page is deterministic and database-backed. It is a separate feature and not an OpenClaw agent.
 
 Try it locally:
@@ -42,9 +42,6 @@ Full evidence is in `demo/transcript.md`. The reproduction steps are in `demo/RE
 
 ## Track
 **Workshop Wonders.** The project automates a recurring operations task: checking availability and booking appointments. It draws on the track's emphasis on workflows and productivity. The MCP bridge keeps the agent inside tenant-authorized, validated business operations.
-
-## North Pole Security: NVIDIA OpenShell Award
-Not entered.
 
 ## Setup
 - **Repository:** https://github.com/joshuaguda281-stack/clawdesk-ai
