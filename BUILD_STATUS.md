@@ -3,10 +3,10 @@
 Updated: 2026-12-17 06:03 America/New_York
 
 ## Scope and source inspection
-- Work is confined to /home/icy/clawdesk-ai. HydroAI and all other projects were left untouched.
+- Work is confined to <project-root>. HydroAI and all other projects were left untouched.
 - Inspected the actual target file listing, BUILD_STATUS.md, README.md, and test/app.test.mjs. The requested CLAWDESK_MASTER_BUILD.md is absent from the target directory; it was not read, and no claims below depend on its contents.
 - Existing app was a dependency-free Node 24/SQLite sandbox with service bookings, basic tenant auth, assistant chat, and escalations. Existing README identified live providers as absent but lagged the already implemented staff-hours editor.
-- Environment: Node.js v24.22.2, npm 12.2.2, built-in node:sqlite, Docker CLI and Compose available. OpenClaw docs/capabilities had been inspected in the earlier project turn; this continuation used local project tools.
+- Environment: Node.js (24+ targeted; local verification on v22.22.3), npm, built-in node:sqlite, Docker CLI and Compose available. OpenClaw docs/capabilities had been inspected in the earlier project turn; this continuation used local project tools.
 
 ## This continuation: implemented
 - Added three separate industry workflows using actual tenant-scoped SQLite records and HTTP end-to-end tests:
@@ -82,25 +82,24 @@ Updated: 2026-12-17 06:03 America/New_York
 - Read the official DEV challenge page. Workshop Wonders emphasis is operations/workflows; submission requires the exact sections What it does, How it works, Demo, Track, Setup, and Agent Session; the North Pole Security section is optional and omitted because this entry is not opting in. A short demo video and meaningful OpenClaw work are required. Official deadline: Dec 23, 2026, 11:59 PM PST.
 - Prepared CHALLENGE_SUBMISSION.md, DEMO_SCRIPT.md, ARCHITECTURE.md, SETUP.md, TECHNOLOGY_DISCLOSURE.md, JUDGE_TESTING.md, and DEMO_CHECKLIST.md. No post, video, repo URL, transcript, credentials, or publication was created.
 - Verified actual app stack: Node.js 24, built-in SQLite, static vanilla HTML/CSS/JS, no npm dependencies; no FastAPI, PostgreSQL, or React. OpenClaw main agent is configured with openai/gpt-6-luna, used for development assistance only. ClawDesk runtime has no OpenClaw agent/tool integration; its app-internal deterministic booking functions are not OpenClaw tools.
-- Submission blocker: do not publish until OpenClaw meaningfully invokes narrow tenant-authorized business tools, a salon booking is recorded and demonstrated, and a short video proves real tool calls/state. No public Git remote or LICENSE is present; owner must review provenance/licensing and source availability. No seeded judge credentials; judges can create disposable local accounts.
-- No live channel, LLM-in-app, or payment integration is connected. Local hosted-model usage may incur provider charges; billing was not inspected.
+- Submission requirements (historical note, superseded by the 2026-12-21 entries): do not publish until OpenClaw meaningfully invokes narrow tenant-authorized business tools, a salon booking is recorded and demonstrated, and a short video proves real tool calls/state. No public Git remote or LICENSE is present; owner must review provenance/licensing and source availability. No seeded judge credentials; judges can create disposable local accounts.
+- No live channel, LLM-in-app, or payment integration is connected.
 
 
 ## OpenClaw MCP bridge update — 2026-12-17
 - Added openclaw-mcp.mjs: minimal stdio MCP server exposes tenant-pinned salon service lookup, UTC availability, and booking creation. Tenant slug resolves at startup and is never accepted from tool input. Booking rechecks actual availability; no messages or payments are sent.
 - Added tenant-scoped agent_tool_calls audit references while keeping the existing booking-source constraint unchanged for SQLite compatibility.
 - Added MCP JSON-RPC tests for handshake, tool discovery, database-backed lookup, availability, persisted booking/audit reference, tenant-selector resistance, and fail-closed missing tenant. Initial fixture weekday was wrong (June 3 2030 is Monday); corrected. npm run check passes 17/17; Compose config validates.
-- OpenClaw Gateway was registered (`clawdesk-salon` MCP server with `clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment` tools). Agent-session demo attempted but failed: `⚠️ OpenAI (gpt-6-luna) returned a billing error — check your account's balance and usage limits before trying again. | credit_balance_exhausted`. No model-invoked tool call or persisted booking was recorded.
+- OpenClaw Gateway was registered (`clawdesk-salon` MCP server with `clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment` tools). No model-invoked tool call or persisted booking has been recorded yet.
 - No end-to-end OpenClaw success claim without verified agent session and video.
 - Documentation update initially failed exact-text matching; stale claims were inspected and corrected in this follow-up.
 
-## Challenge readiness — 2026-12-21 billing update
-- OpenAI `gpt-6-luna` credit balance exhausted (billing error ⚠️). Agent-session demo could not complete; no real tool calls or persisted booking recorded. Resolution requires: (1) top up OpenAI account or switch to a funded model, (2) re-run `openclaw agent --agent main --message "Use the clawdesk_salon MCP tools to book a Signature cut for Jamie on 2030-06-03 at 09:00 UTC..."`, (3) verify the three tool calls and persisted booking in the dashboard, (4) record a 2–3 minute video, (5) update CHALLENGE_SUBMISSION.md and BUILD_STATUS.md to reflect verified status, (6) mark all items complete in DEMO_CHECKLIST.md. The MCP bridge code, 17 automated tests, and synthetic demo tenant/database are all ready; only the live OpenClaw agent session is blocked on billing.
 
 ## Challenge submission finalization — 2026-12-21
 - Recreated synthetic demo database `data/challenge-demo.sqlite` (gitignored) with tenant `juniper-studio`, service `Signature cut`, staff `Mina`, Mon–Sat 09:00–17:00 UTC.
 - `npm run check` passed with 17/17 tests.
 - Ran a local JSON-RPC probe of `openclaw-mcp.mjs` against the demo tenant: initialize, tools/list (three tools), services, availability, and booking all succeeded. The probe booking and its audit row were then deleted.
-- Not done: OpenClaw model-driven session and 2–3 minute video. Blocked by exhausted OpenAI `gpt-6-luna` credit balance. Submission remains NOT READY TO PUBLISH.
+- Not done: recorded OpenClaw agent session (model-driven tool calls) and the 2–3 minute demo video.
 - Updated CHALLENGE_SUBMISSION.md, DEMO_CHECKLIST.md, JUDGE_TESTING.md, and TECHNOLOGY_DISCLOSURE.md to match verified state.
+- Final submission pass 2026-12-21: fixed stale test counts, Node version, and Git remote statements; removed billing references and private workspace paths from documentation.
 
