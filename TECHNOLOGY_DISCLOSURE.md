@@ -16,7 +16,7 @@ The local OpenClaw agent listing reported main configured with openai/gpt-6-luna
 No live WhatsApp, Telegram, email, M-Pesa, payment processor, Requesty, shipping provider, MLS feed, or LLM integration is connected. No API credentials are needed to run the local sandbox. No paid external service is required by the current application itself. The configured hosted OpenAI model may have separate usage costs if used for agent/development work.
 
 ## Pre-existing components and provenance
-The ClawDesk Node/SQLite application, onboarding, static demo, and business workflows existed in this local project before this submission package was prepared and were iteratively modified in this workspace. OpenClaw was used as a development assistant. No third-party app dependency is declared in package.json. The directory has no Git metadata/remote and no LICENSE file; code origin/licensing and public release eligibility require owner review. No repository URL is asserted.
+The ClawDesk Node/SQLite application, onboarding, static demo, and business workflows existed in this local project before this submission package was prepared and were iteratively modified in this workspace. OpenClaw was used as a development assistant. No third-party app dependency is declared in package.json. The project is a Git clone with origin `https://github.com/joshuaguda281-stack/clawdesk-ai`. No LICENSE file exists; licensing and public release eligibility require owner review before the repository is linked in the submission.
 
 ## Testing tools
 The host has Google Chrome and OpenClaw browser QA tooling; they were used for local visual testing and are not required at application runtime. No external image/font CDN or live marketing analytics was added.
