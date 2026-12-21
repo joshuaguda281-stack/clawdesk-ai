@@ -1,7 +1,7 @@
 FROM node:24-bookworm-slim
 ENV NODE_ENV=development PORT=3000 HOST=0.0.0.0 DATABASE_PATH=/data/clawdesk.sqlite
 WORKDIR /app
-COPY --chown=node:node package.json server.mjs schema.sql ./
+COPY --chown=node:node package.json server.mjs commerce.mjs openclaw-mcp.mjs schema.sql ./
 COPY --chown=node:node public ./public
 RUN mkdir -p /data && chown node:node /data
 USER node

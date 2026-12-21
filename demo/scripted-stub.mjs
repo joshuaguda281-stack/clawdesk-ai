@@ -2,8 +2,10 @@
 // calls for the booking request and reads only the tool results it receives.
 // Purpose: drive the real OpenClaw runtime through the real clawdesk-salon MCP bridge.
 import http from 'node:http';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
 const LOG = process.env.STUB_LOG || '/tmp/stub/requests.jsonl';
+mkdirSync(dirname(LOG), { recursive: true });
 const send = (res, obj) => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj)); };
 function completion(message, finish = 'stop') {
   return { id: 'stub-' + Date.now(), object: 'chat.completion', created: Math.floor(Date.now() / 1000), model: 'scripted-stub',

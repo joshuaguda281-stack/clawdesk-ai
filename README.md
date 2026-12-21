@@ -56,3 +56,11 @@ Open /demo.html or use the homepage link. It is a separate static page with fict
 ## Conversational setup helper
 
 Assistant setup includes an optional deterministic text helper. It reads only text entered into that page, offers conservative suggested business-description/instruction text and a keyword-based category hint, and changes the draft only after the owner chooses Apply. It never infers prices, hours, stock, or provider credentials; the current agent does not execute these saved custom instructions. The owner reviews the saved draft and separately confirms activation.
+
+## OpenClaw MCP bridge
+
+`openclaw-mcp.mjs` is a stdio MCP server (protocol `2025-03-26`, server name `clawdesk-salon`) pinned to a single tenant at startup via `CLAWDESK_BUSINESS_SLUG`. It exposes `clawdesk_services`, `clawdesk_availability`, and `clawdesk_book_appointment`, revalidating availability and writing bookings plus `agent_tool_calls` audit rows in SQLite. See `SETUP.md` and `CHALLENGE_SUBMISSION.md` for details.
+
+## License
+
+Apache-2.0 (see `LICENSE` and `NOTICE`).

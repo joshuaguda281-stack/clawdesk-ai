@@ -12,7 +12,7 @@
     "start": "node --env-file-if-exists=.env server.mjs",
     "dev": "node --watch --env-file-if-exists=.env server.mjs",
     "test": "node --test",
-    "build": "node --check server.mjs && node --check public/app.js && node --check test/app.test.mjs",
+    "build": "node --check server.mjs && node --check commerce.mjs && node --check openclaw-mcp.mjs && node --check public/app.js && node --check public/setup-suggestions.js && node --check test/app.test.mjs && node --check test/mcp.test.mjs && node --check demo/scripted-stub.mjs",
     "check": "npm run build && npm test"
   }
 }

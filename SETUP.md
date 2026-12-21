@@ -4,7 +4,7 @@
 - Node.js 24 or later (the app uses built-in node:sqlite; the Dockerfile uses node:24). The test suite was also run on Node v22.22.3.
 - npm; no app packages need installation.
 - Optional: Docker and Compose for containerized local development.
-- OpenClaw is not required to run the app. A tenant-pinned stdio MCP bridge is included; Gateway registration and end-to-end tool invocation remain unverified.
+- OpenClaw is not required to run the app. A tenant-pinned stdio MCP bridge (`openclaw-mcp.mjs`) is included; a scripted-stub OpenClaw session is recorded in `demo/transcript.md` and `demo/clawdesk-openclaw-demo.mp4` (a live hosted LLM run has not been performed).
 
 ## Local run with isolated demo data
 From the project directory:
@@ -39,7 +39,7 @@ This writes image layers and a named SQLite volume in Docker engine storage outs
 ## Public source / ClawHub
 Source repository: https://github.com/joshuaguda281-stack/clawdesk-ai (origin remote). The repository is licensed under Apache-2.0 (see LICENSE). No ClawHub skill/plugin is published for this app.
 
-## OpenClaw MCP bridge (implemented; Gateway setup pending)
+## OpenClaw MCP bridge (implemented; scripted-stub session recorded)
 
 The repository includes openclaw-mcp.mjs, a stdio MCP server exposing tenant-pinned service lookup, UTC availability, and booking creation. It requires CLAWDESK_BUSINESS_SLUG and reads DATABASE_PATH; it refuses to start without a valid tenant slug. Automated contract tests use a disposable synthetic database.
 
