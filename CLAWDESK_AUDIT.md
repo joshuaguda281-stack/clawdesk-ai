@@ -1,6 +1,6 @@
 # ClawDesk AI 2.0 — Audit
 
-Audit date: 2026-12-17. Scope: actual files under /home/icy/clawdesk-ai; no Git repository is present. No files outside this project are in scope.
+Audit date: 2026-12-17. Scope: actual files under <project-root>; no Git repository was present at audit time. No files outside this project are in scope.
 
 ## Current implementation (verified from source)
 - Runtime: Node 24 built-ins, native SQLite, custom HTTP server, static HTML/JS/CSS. Package has syntax build and node:test checks; no external npm dependencies.
