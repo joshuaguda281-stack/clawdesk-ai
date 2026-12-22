@@ -1,28 +1,43 @@
-# 2–3 minute demo script — salon booking
+# Demo script — narrated interactive screencast
 
-**Status: blocked as a challenge demo.** A tenant-pinned MCP bridge is implemented and protocol/persistence-tested, but the local OpenClaw Gateway is not configured to load it and no model-invoked booking has been verified. Do not present the website assistant or MCP contract test as an OpenClaw run. First configure a dedicated synthetic tenant, probe the three tools in OpenClaw, and verify an actual model tool call. The script below remains a recording plan; blocked steps cannot honestly be shown today.
+**Status: recorded.** The video `demo/clawdesk-openclaw-demo.mp4` (3 min 37 s)
+is a narrated Playwright screencast of the real web UI, captured against a live
+local server and a throwaway SQLite database. It replaces the earlier blocked
+plan and the static captioned render.
 
-## Recording plan (about 2:30 after the blocker is resolved)
+## What the recording shows, in order
 
-**0:00–0:15 — Problem and boundary**
-“Small salons spend time answering repeated service and availability questions. This demo uses synthetic data in a local sandbox. No real customers, messages, or payments are involved.” Show the ClawDesk landing page and sandbox label.
+1. **Landing page** — the public homepage and its sandbox disclosures.
+2. **Owner signup** — the full wizard: owner account, business information,
+   industry (Salons / barbers), location, first service (Signature cut, 45 min,
+   $30), first staff member (Mina), channel preferences, assistant setup, and
+   the review step with owner-confirmed activation.
+3. **Dashboard** — saved service, staff, and metric tiles.
+4. **Availability check** — slots for 2030-06-03, including 09:00 UTC with Mina.
+5. **Customer chat** — `/?business=<slug>`: the message
+   `book Signature cut 2030-06-03 09:00` and the assistant's real confirmation.
+   This request created the booking live during recording.
+6. **Dashboard proof** — the confirmed booking for Jamie in the bookings table.
+7. **OpenClaw scenes** — terminal frames for `openclaw mcp probe`, the agent
+   turn's three tool calls, and the SQLite booking and audit rows, taken from
+   `demo/transcript.md`.
 
-**0:15–0:40 — Owner configures salon**
-Create a disposable owner account. Select Salons / barbers; enter fictional business Juniper Studio; add service Signature cut, duration 45 minutes, and a clearly labeled example price; add fictional stylist Mina; set weekday hours. Review and activate. Show saved service, staff, and schedule in the dashboard.
+## Honesty rules for this recording
 
-**0:40–1:00 — OpenClaw receives the request [BLOCKED UNTIL IMPLEMENTED]**
-In the real OpenClaw agent session, ask: “Please book a Signature cut for Jamie on 2030-06-03 at 09:00 UTC. Check the salon's actual saved availability first.” The recording must show the agent choosing tenant-scoped service lookup and availability tools. Do not stage or claim a tool result unless the real call is visible.
+- Browser scenes must be genuine interactions with the running server. Do not
+  stage HTML or edit screenshots to add data.
+- The OpenClaw terminal scenes restate the recorded stub-driven run and must
+  keep the on-screen note that the model was scripted, not a live LLM.
+- Use a disposable database and fictional names, emails, and prices only.
+- Never include gateway configuration, API keys, real customer data, cookies,
+  or private conversation logs.
 
-**1:00–1:35 — Verify and execute [BLOCKED UNTIL IMPLEMENTED]**
-Show OpenClaw checking the stored schedule and available slot, then invoking the narrowly scoped booking tool with customer name, service, slot, and time. Capture the real tool response/reference. If unavailable, the agent must refuse that slot and offer a verified alternative; it must not invent availability.
+## Reproduce
 
-**1:35–2:05 — Prove persisted state [BLOCKED UNTIL IMPLEMENTED]**
-Refresh the dashboard and show the same booking persisted in the application database. Show the corresponding OpenClaw tool execution trace and tenant scope. Do not show another tenant's records.
+~~~sh
+PORT=3099 DATABASE_PATH=/tmp/clawdesk-demo-video.sqlite npm run dev &
+python3 demo/record_demo.py
+~~~
 
-**2:05–2:30 — Close with honest scope**
-“ClawDesk records the booking in its local sandbox. WhatsApp, payments, reminders, and live customer messaging are not connected.”
-
-## Current-app-only fallback (not valid OpenClaw proof)
-Until the bridge exists, an internal-review recording may demonstrate the existing app workflow only: create a test salon, configure service/staff/hours, open its customer chat link, send a booking request in the app's required format, and show the booking in the dashboard. Caption it “ClawDesk sandbox workflow; no OpenClaw runtime integration.” This does not satisfy the challenge's meaningful-use requirement.
-
-Use a disposable isolated database and fictional names/emails only. Never include gateway configuration, API keys, real customer data, cookies, or private conversation logs.
+Requirements: Python 3 with `playwright` and `pillow`, system Chrome or
+Chromium, and ffmpeg built with libflite and libmp3lame.

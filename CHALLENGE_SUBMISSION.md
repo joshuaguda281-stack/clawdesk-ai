@@ -28,15 +28,19 @@ DATABASE_PATH=./data/challenge-demo.sqlite CLAWDESK_BUSINESS_SLUG=juniper-studio
 Full instructions are in `SETUP.md`. Judge steps are in `JUDGE_TESTING.md`.
 
 ## Demo
-**Video:** `demo/clawdesk-openclaw-demo.mp4` (178 seconds, captioned, no narration). Upload it to DEV or another host and paste the link here: `[add link]`.
+**Video:** `demo/clawdesk-openclaw-demo.mp4` (217 seconds, narrated screencast of the real web UI, recorded with Playwright against a live local server and a throwaway SQLite database).
 
-What the video shows, from a real OpenClaw 2026.12.17 run:
-1. `openclaw mcp probe` discovers the `clawdesk-salon` server and its three tools.
-2. An agent turn receives the booking request.
-3. Tool calls, in order: `clawdesk_services`, `clawdesk_availability`, `clawdesk_book_appointment`. Each shows its real arguments and result.
-4. A SQLite query shows the confirmed booking and its audit row.
+What the video shows:
 
-**Important:** the model's decisions in this recording come from a scripted local stub, not a live language model. OpenClaw's runtime, the MCP transport, the tool execution, and the database writes are real. A run with a live hosted model has not been performed. The video says this on screen.
+1. The public landing page.
+2. Owner signup through the full wizard: account, business info, industry (Salons / barbers), location, service (Signature cut, 45 min, $30), staff (Mina), channels, assistant, review, and owner-confirmed activation.
+3. The owner dashboard with the saved service, staff, and metrics.
+4. An availability check for 2030-06-03 returning the 09:00 UTC slot with Mina.
+5. The customer chat at `/?business=<slug>`: the message `book Signature cut 2030-06-03 09:00` and the assistant's real confirmation reply. The booking shown next in the dashboard was created live by this request during recording.
+6. The dashboard showing the persisted confirmed booking for Jamie.
+7. Terminal scenes for the OpenClaw side: `openclaw mcp probe`, the agent turn's three tool calls, and the SQLite booking and audit rows.
+
+**Important:** the browser scenes are genuine interactions with the running server. The agent-turn terminal scenes restate the recorded run in `demo/transcript.md`; the model's decisions in that run came from a scripted local stub, not a live language model. OpenClaw's runtime, the MCP transport, the tool execution, and the database writes are real. A run with a live hosted model has not been performed. The video says this on screen.
 
 Full evidence is in `demo/transcript.md`. The reproduction steps are in `demo/README.md`.
 

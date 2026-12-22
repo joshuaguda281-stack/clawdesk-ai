@@ -62,4 +62,4 @@ clawdesk_book_appointment | a34ed8f1-ebae-4bc2-997c-91849bd14c21
 ## 5. Limits of this run
 - Model decisions are scripted, so this does not show a model choosing tools.
 - A run with a live hosted model has not been performed. That needs a funded provider account.
-- The dashboard view was not captured. The database query above stands in for it.
+- The dashboard view is shown in the screencast (`demo/clawdesk-openclaw-demo.mp4`, recorded with Playwright against a live server), not in this text transcript.
