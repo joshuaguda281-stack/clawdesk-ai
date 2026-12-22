@@ -37,6 +37,7 @@ PORT=3001 DATABASE_PATH=./data/challenge-demo.sqlite npm run dev
 DATABASE_PATH=./data/challenge-demo.sqlite \
   CLAWDESK_BUSINESS_SLUG=juniper-studio \
   node openclaw-mcp.mjs
+
 ```
 
 Full instructions are in `SETUP.md`. Judge reproduction steps are in `JUDGE_TESTING.md`.
@@ -45,6 +46,7 @@ To connect the bridge to a local OpenClaw Gateway, register an MCP server entry 
 
 ```bash
 openclaw mcp probe      # should report: clawdesk-salon: 3 tools
+
 ```
 
 ## Demo
@@ -77,6 +79,7 @@ Result:     { "business": "Juniper Studio",
               "booking":  { "id": "a34ed8f1-ebae-4bc2-997c-91849bd14c21",
                             "status": "confirmed" },
               "verifiedPersisted": true }
+
 ```
 
 ## Track
@@ -100,3 +103,4 @@ The session transcript is in `demo/transcript.md`. It includes every command, th
 *Disclosure: OpenClaw was used as a development assistant. The ClawDesk application itself makes no language model calls — its customer-chat assistant is deterministic and database-backed. No third-party npm packages are used. The application does not connect to WhatsApp, Telegram, email, payment processors, shipping providers, or any live external service.*
 
 #openclawchallenge
+
