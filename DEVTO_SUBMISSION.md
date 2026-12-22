@@ -51,7 +51,9 @@ openclaw mcp probe      # should report: clawdesk-salon: 3 tools
 
 ## Demo
 
-**Video:** `demo/clawdesk-openclaw-demo.mp4` (3 minutes 37 seconds, narrated).
+**Video (download):** https://raw.githubusercontent.com/joshuaguda281-stack/clawdesk-ai/main/demo/clawdesk-openclaw-demo.mp4 — the narrated screencast (3 minutes 37 seconds), straight from the repository.
+
+**Video (embedded player):** paste your hosted URL here after uploading the MP4 to YouTube (Unlisted), Vimeo, or Loom: `[paste YouTube/Vimeo/Loom link]`
 
 The video is a narrated screencast of the real web application, recorded with Playwright against a live local server and a throwaway SQLite database. It shows the agent-facing workflow from start to finish:
 

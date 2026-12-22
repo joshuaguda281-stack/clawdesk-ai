@@ -28,7 +28,7 @@ DATABASE_PATH=./data/challenge-demo.sqlite CLAWDESK_BUSINESS_SLUG=juniper-studio
 Full instructions are in `SETUP.md`. Judge steps are in `JUDGE_TESTING.md`.
 
 ## Demo
-**Video:** `demo/clawdesk-openclaw-demo.mp4` (217 seconds, narrated screencast of the real web UI, recorded with Playwright against a live local server and a throwaway SQLite database).
+**Video:** `demo/clawdesk-openclaw-demo.mp4` (217 seconds, narrated screencast of the real web UI, recorded with Playwright against a live local server and a throwaway SQLite database). Direct download: https://raw.githubusercontent.com/joshuaguda281-stack/clawdesk-ai/main/demo/clawdesk-openclaw-demo.mp4
 
 What the video shows:
 
